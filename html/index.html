@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="bank-wrapper" style="display: none;">
+        <div class="bank-ui">
+            <div class="bento-header">
+                <div class="logo-area">
+                    <div class="logo-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <h1 id="bank-title">FLEECA BANK</h1>
+                </div>
+                <div class="user-area">
+                    <span class="welcome-text">Hoş Geldin,</span>
+                    <span class="user-name" id="user-name">İsim Soyisim</span>
+                </div>
+            </div>
+
+            <div class="bento-row">
+                <div class="bento-card">
+                    <div class="card-icon blue-glow"><i class="fa-solid fa-vault"></i></div>
+                    <div class="card-data">
+                        <span class="card-label">Banka Bakiyesi</span>
+                        <span class="card-value text-blue">$<span id="bank-balance">0</span></span>
+                    </div>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon green-glow"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="card-data">
+                        <span class="card-label">Cüzdan (Nakit)</span>
+                        <span class="card-value text-green">$<span id="cash-balance">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-row" id="actions-row">
+                <div class="bento-card action-card">
+                    <h2><i class="fa-solid fa-money-bill-transfer"></i> Hızlı İşlem</h2>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                        <input type="number" id="amount-input" placeholder="Miktar giriniz">
+                    </div>
+                    <div class="button-row">
+                        <button class="btn btn-red" onclick="doAction('withdraw')">Para Çek</button>
+                        <button class="btn btn-green" onclick="doAction('deposit')">Para Yatır</button>
+                    </div>
+                </div>
+
+                <div class="bento-card action-card" id="transfer-section">
+                    <h2><i class="fa-solid fa-paper-plane"></i> Havale / EFT</h2>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="number" id="transfer-id" placeholder="Alıcı ID">
+                    </div>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                        <input type="number" id="transfer-amount" placeholder="Gönderilecek Tutar">
+                    </div>
+                    <button class="btn btn-blue" onclick="doAction('transfer')">Gönder</button>
+                </div>
+            </div>
+
+            <div class="esc-hint">Çıkış yapmak için <span>ESC</span> tuşuna basın.</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
